@@ -1,0 +1,14 @@
+{
+  "manifest_version": 2,
+  "name": "In-Place PDF Restorer",
+  "version": "1.0.1",
+  "description": "原地补全缺失的公开 PDF 附件并保留原有批注",
+  "author": "Custom",
+  "applications": {
+    "zotero": {
+      "id": "inplace-pdf-restorer@local.plugin",
+      "strict_min_version": "7.0",
+      "strict_max_version": "*"
+    }
+  }
+}

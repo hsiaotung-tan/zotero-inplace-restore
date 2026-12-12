@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "In-Place PDF Restorer",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Restore missing open-access PDF attachments in-place while preserving annotations",
   "author": "hsiaotung-tan",
   "applications": {

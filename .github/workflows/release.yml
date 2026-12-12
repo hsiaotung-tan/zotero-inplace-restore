@@ -1,0 +1,83 @@
+name: Release Zotero Plugin
+
+on:
+  push:
+    tags:
+      - "[0-9]*.[0-9]*.[0-9]*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract version & update manifest
+        id: meta
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          ADDON_ID=$(jq -r '.applications.zotero.id' manifest.json)
+          MIN_VER=$(jq -r '.applications.zotero.strict_min_version' manifest.json)
+          MAX_VER=$(jq -r '.applications.zotero.strict_max_version' manifest.json)
+
+          # 同步 manifest.json 中的版本号与 Tag 一致
+          jq --arg v "$VERSION" '.version = $v' manifest.json > manifest.tmp && mv manifest.tmp manifest.json
+
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "addon_id=$ADDON_ID" >> $GITHUB_OUTPUT
+          echo "min_ver=$MIN_VER" >> $GITHUB_OUTPUT
+          echo "max_ver=$MAX_VER" >> $GITHUB_OUTPUT
+
+      - name: Package .xpi
+        run: |
+          zip -r inplace-pdf-restorer.xpi manifest.json bootstrap.js
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: inplace-pdf-restorer.xpi
+          generate_release_notes: true
+
+      - name: Update updates.json and push to master
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git checkout master
+          git pull origin master
+
+          # 同步 master 分支的 manifest.json 版本号
+          jq --arg v "${{ steps.meta.outputs.version }}" '.version = $v' manifest.json > manifest.tmp && mv manifest.tmp manifest.json
+
+          # 生成 Zotero 自动更新所需的 updates.json
+          cat <<EOF > updates.json
+          {
+            "addons": {
+              "${{ steps.meta.outputs.addon_id }}": {
+                "updates": [
+                  {
+                    "version": "${{ steps.meta.outputs.version }}",
+                    "update_link": "https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/inplace-pdf-restorer.xpi",
+                    "applications": {
+                      "zotero": {
+                        "strict_min_version": "${{ steps.meta.outputs.min_ver }}",
+                        "strict_max_version": "${{ steps.meta.outputs.max_ver }}"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+          EOF
+
+          git add manifest.json updates.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update updates.json for ${{ github.ref_name }} [skip ci]"
+            git push origin master
+          fi

@@ -1,14 +1,15 @@
 {
   "manifest_version": 2,
   "name": "In-Place PDF Restorer",
-  "version": "1.0.1",
-  "description": "原地补全缺失的公开 PDF 附件并保留原有批注",
-  "author": "Custom",
+  "version": "1.0.8",
+  "description": "Restore missing open-access PDF attachments in-place while preserving annotations",
+  "author": "hsiaotung-tan",
   "applications": {
     "zotero": {
       "id": "inplace-pdf-restorer@local.plugin",
-      "strict_min_version": "7.0",
-      "strict_max_version": "*"
+      "update_url": "https://raw.githubusercontent.com/hsiaotung-tan/zotero-inplace-restore/master/updates.json",
+      "strict_min_version": "6.999",
+      "strict_max_version": "10.*"
     }
   }
 }

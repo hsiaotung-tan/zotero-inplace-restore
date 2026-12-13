@@ -1,5 +1,7 @@
 # In-Place PDF Restorer for Zotero
 
+[![Zotero 中文社区 · 已收录](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
+
 English | [中文](README_zh.md)
 
 A lightweight Zotero 7+ plugin that automatically re-downloads missing open-access PDFs (arXiv, public conferences, Unpaywall, and custom resolvers) directly into their original `storage/<key>/` paths—**preserving all existing highlights, annotations, and attachment records** without affecting other synced devices.

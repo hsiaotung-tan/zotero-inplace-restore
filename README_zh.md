@@ -1,5 +1,7 @@
 # In-Place PDF Restorer (Zotero 原地补全缺失 PDF 插件)
 
+[![Zotero 中文社区 · 已收录](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
+
 [English](README.md) | 中文
 
 一款轻量的 Zotero 7+ 插件，用于在**开启数据同步但未开启文件同步**的场景下，自动重新下载缺失的公开 PDF（arXiv、公开会议、Unpaywall 及自定义解析源），并将其**原地写入原附件的 `storage/<key>/` 路径**——**100% 保留原有高亮与批注**，且完全不影响原电脑上的文件。

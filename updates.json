@@ -3,12 +3,12 @@
     "inplace-pdf-restorer@local.plugin": {
       "updates": [
         {
-          "version": "1.0.10",
-          "update_link": "https://github.com/hsiaotung-tan/zotero-inplace-restore/releases/download/1.0.10/inplace-pdf-restorer.xpi",
+          "version": "1.0.11",
+          "update_link": "https://github.com/hsiaotung-tan/zotero-inplace-restore/releases/download/1.0.11/inplace-pdf-restorer.xpi",
           "applications": {
             "zotero": {
               "strict_min_version": "6.999",
-              "strict_max_version": "10.*"
+              "strict_max_version": "11.*"
             }
           }
         }

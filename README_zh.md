@@ -35,7 +35,7 @@
 3. 点击右上角齿轮图标 → **Install Plugin From File...**
 4. 选择下载好的 `.xpi` 文件完成安装。
 
-> 兼容 Zotero 7 / 8 / 9 / 10，支持通过 GitHub Releases 自动检测更新。
+> 兼容 Zotero 7 / 8 / 9 / 10 / 11，支持通过 GitHub Releases 自动检测更新。
 
 ## 使用方法
 

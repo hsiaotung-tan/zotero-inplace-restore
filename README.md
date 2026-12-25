@@ -35,7 +35,7 @@ When you enable **Zotero Data Sync** without **File Sync** and switch to a new c
 3. Click the gear icon in the top-right corner → **Install Plugin From File...**
 4. Select the downloaded `.xpi` file.
 
-> Compatible with Zotero 7, 8, 9, and 10. Automatic updates are supported via GitHub Releases.
+> Compatible with Zotero 7, 8, 9, 10 and 11. Automatic updates are supported via GitHub Releases.
 
 ## Usage
 
